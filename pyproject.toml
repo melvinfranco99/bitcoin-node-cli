@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bitcoin-node-cli"
+version = "0.1.0"
+description = "Interactive CLI to query and manage a Bitcoin Core node and its wallets over JSON-RPC"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "bitcoin-node-cli contributors" },
+]
+keywords = ["bitcoin", "bitcoin-core", "rpc", "wallet", "cli", "node"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.31",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/melvinfranco99/bitcoin-node-cli"
+Issues = "https://github.com/melvinfranco99/bitcoin-node-cli/issues"
+
+[project.scripts]
+bitcoin-node-cli = "bitcoin_node_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bitcoin_node_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
